@@ -1,5 +1,8 @@
 # Dispatch Lab — an open agentic website
 
+**Live site:** https://schultzenator.github.io/dispatch-lab-agentic/
+**Network URL:** https://schultzenator.github.io/dispatch-lab-agentic/dispatch_lab
+
 A public demo of guarded parcel routing for the **Open Agentic Web Challenge**
 (deadline 11.01.2027 16:00 UTC).
 
@@ -24,6 +27,13 @@ model key (BYOK).
 ```shell
 node agentic-web/conformance/check_site.mjs http://localhost:8080/ --local-site
 ```
+
+On 23.12.2026 the official `check_site.mjs` file check passed every Stage 1 file
+criterion on the published URL. The page check in that run could not start Chrome's
+sandbox on the headless VPS (no root); the page itself was verified there with
+Playwright's headless Chrome: the runtime booted, no JavaScript errors, and the page's
+own controls added a parcel, ran the guardrail and committed the batch. See
+`../CONFORMANCE-20261223.md`.
 
 ## Actions
 
