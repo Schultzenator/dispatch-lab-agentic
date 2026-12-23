@@ -43,13 +43,21 @@ own controls added a parcel, ran the guardrail and committed the batch. See
 | `add_parcel` | write | `App.page.addParcel(args)` |
 | `remove_parcel` | write | `App.page.removeParcel(args.id)` |
 | `route_batch` | write | `App.page.routeBatch()` |
-| `commit_batch` | irreversible | `App.page.commitBatch(args)` |
+| `commit_batch` | irreversible (specialist only) | `App.page.commitBatch(args)` |
 
 ## Network
 
-One agent, `dispatch_assistant`, on network `dispatch_lab`. It calls the five
-`website_*` tools above. Other agent sites can fetch `agent-manifest.json` and
-`dispatch_lab.network.json`; no site tools are shared through the bridge.
+Two agents on network `dispatch_lab`:
+
+- `dispatch_assistant` (front): reads the batch, adds and removes parcels, runs the
+  guardrail, and delegates a commit to the specialist.
+- `dispatch_verifier`: the only agent that can call `commit_batch`; it re-reads the
+  current version and commits after the visitor confirms.
+
+Other agent sites can fetch `agent-manifest.json` and `dispatch_lab.network.json`.
+The action bridge shares one read-only action, `get_dispatch_state`, with every site
+(`callerOrigins: ["*"]`): the published fresh demo batch, not a visitor's changes.
+No write or commit is shared with other sites.
 
 ## Files
 
