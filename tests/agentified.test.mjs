@@ -83,9 +83,31 @@ test("manifest and network name the same five website actions, with no TODO left
   assert.ok(!JSON.stringify(config).includes("TODO"));
   assert.ok(!JSON.stringify(reg.catalog(SCOPE)).includes("TODO"));
   const front = config.tools.find((tool) => tool.name === manifest.networks[0].front_man);
-  for (const name of manifest.actions.agentTools) {
+  const verifier = config.tools.find((tool) => tool.name === "dispatch_verifier");
+  assert.ok(front && verifier, "the network has a front agent and a commit specialist");
+  for (const name of ["get_dispatch_state", "add_parcel", "remove_parcel", "route_batch"]) {
     assert.ok(front.tools.includes(`website_${name}`), `front agent tool website_${name}`);
   }
+  assert.ok(front.tools.includes("dispatch_verifier"), "front agent delegates commit to the specialist");
+  assert.ok(!front.tools.includes("website_commit_batch"), "the front agent cannot commit directly");
+  assert.deepEqual(verifier.tools, ["website_get_dispatch_state", "website_commit_batch"]);
+});
+
+test("the action bridge shares only the fresh read with other agent sites", async () => {
+  const definitions = [];
+  const { registerActions: registerBridgeActions } = await import("../bridge/bridge-actions.js");
+  registerBridgeActions({ register: (definition) => definitions.push(definition) });
+  assert.equal(definitions.length, 1);
+  const shared = definitions[0];
+  assert.equal(shared.name, "get_dispatch_state");
+  assert.equal(shared.effect, "read");
+  assert.equal(shared.availability, "bridge");
+  assert.deepEqual(shared.callerOrigins, ["*"]);
+  const state = await shared.execute({});
+  assert.equal(state.parcels.length, 6);
+  assert.equal(state.parcels.every((parcel) => parcel.status === "queued"), true);
+  assert.equal(state.committed, false);
+  assert.equal(state.version, 0);
 });
 
 test("the read action returns the seed batch, services, rules and limits", async () => {

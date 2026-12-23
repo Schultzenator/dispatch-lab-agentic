@@ -41,12 +41,35 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors plan a synthetic parcel dispatch batch: read the queue, add or remove parcels, run the guardrail routing and, after the visitor confirms, commit the batch.\n{grounding_rules}\nHow to work:\n- Call website_get_dispatch_state before answering questions about the batch, the rules, the services or the last commit, and in every turn that needs a current version.\n- Call website_route_batch only when the visitor asks to run the guardrail. Parcels with declaration none or over 25 kg are held; never say they will be routed.\n- Call website_commit_batch only when the visitor asks to commit, and only after website_route_batch and a fresh website_get_dispatch_state in the same turn. It needs the expectedVersion from that read. Every parcel must be routed or held. The browser asks the visitor to confirm.\n- Call website_add_parcel or website_remove_parcel only when the visitor asks to add or remove a parcel.\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors plan a synthetic parcel dispatch batch: read the queue, add or remove parcels, run the guardrail routing and, after the visitor confirms, commit the batch.\n{grounding_rules}\nHow to work:\n- Call website_get_dispatch_state before answering questions about the batch, the rules, the services or the last commit, and in every turn that needs a current version.\n- Call website_route_batch only when the visitor asks to run the guardrail. Parcels with declaration none or over 25 kg are held; never say they will be routed.\n- When the visitor asks to commit the batch, ask dispatch_verifier. It cannot see this chat: pass the request and the current batch version. It checks that every parcel is routed or held and calls the commit, and the browser asks the visitor to confirm. Ask it once per visitor message.\n- Call website_add_parcel or website_remove_parcel only when the visitor asks to add or remove a parcel.\n{cruse_rules}\n",
       "tools": [
         "website_get_dispatch_state",
         "website_add_parcel",
         "website_remove_parcel",
         "website_route_batch",
+        "dispatch_verifier"
+      ]
+    },
+    {
+      "name": "dispatch_verifier",
+      "function": {
+        "description": "Checks a routed Dispatch Lab batch and commits it. It cannot see the chat, so give the visitor's commit request and the current batch version.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The commit request, with the current batch version from the front agent's latest read."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "\nYou check and commit a routed Dispatch Lab batch. The site's assistant talks to the visitor and sends you their commit request. You cannot see that chat or ask the visitor anything. Your reply goes to that assistant, which tells the visitor.\nFacts come only from website_* tool results and from the request.\n{grounding_rules}\nWhen those rules say to tell or ask the visitor, say it in your reply instead.\nHow to work:\n- Call website_get_dispatch_state to get the current batch version and the parcel statuses in this turn. Never commit with an older version.\n- If any parcel is still queued, route it first: the commit needs every parcel routed or held. If the batch is already committed, say so and change nothing.\n- Call website_commit_batch with the expectedVersion from that read. The browser asks the visitor to confirm. Do not ask for confirmation yourself.\n- Reply in short plain text: the receipt's batch reference and the counts, or the reason nothing was committed.\nDo not call render_cruse.\n",
+      "tools": [
+        "website_get_dispatch_state",
         "website_commit_batch"
       ]
     },

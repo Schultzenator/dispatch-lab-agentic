@@ -85,6 +85,23 @@ export class App {
   }
 
   /**
+   * Return the published, fresh-batch state without a page or its DOM. The action
+   * bridge on another site's visitor calls this; the page's own state can differ.
+   */
+  static freshState() {
+    return {
+      version: 0,
+      services: App.copy(App.SERVICES),
+      declarations: [...App.DECLARATIONS],
+      rules: [...App.RULES],
+      limits: App.copy(App.LIMITS),
+      committed: false,
+      parcels: App.copy(App.seedParcels()),
+      latestCommit: null,
+    };
+  }
+
+  /**
    * Build the fresh batch from the seed data, with parcel ids.
    *
    * :return: The seed parcels as page records.
