@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "dispatch_lab",
+      "front_man": "dispatch_assistant",
+      "aliases": [
+        "dispatch_lab",
+        "dispatch_assistant"
+      ],
+      "url": "dispatch_lab"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

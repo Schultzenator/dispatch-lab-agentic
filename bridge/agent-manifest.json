@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "dispatch_lab"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

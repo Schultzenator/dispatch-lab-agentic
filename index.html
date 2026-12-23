@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Dispatch Lab: a public demo of guarded parcel routing. Add parcels, run the guardrail and commit a batch — an open agentic website.">
+    <title>Dispatch Lab · Guarded parcel routing</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Dispatch <span>Lab</span></a>
+      <nav aria-label="Main navigation"><a href="#rules">Guardrail</a><a href="#batch">Batch</a><a href="#assistant">Ask the assistant</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">HACATON · Open Agentic Web Challenge</p>
+        <h1 id="welcome">Dispatch Lab</h1>
+        <p class="lede">A parcel desk that shows its rules. A label declares what a parcel needs; the guardrail routes it or holds it — and never guesses.</p>
+        <p class="demo-note">Demo only: parcels are synthetic, state lives in this tab, and nothing is shipped, labelled or paid.</p>
+      </section>
+
+      <section id="rules" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">The guardrail</h2>
+        <ul id="rules-list"></ul>
+      </section>
+
+      <section id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading">Handling services</h2>
+        <div id="services-list"></div>
+      </section>
+
+      <section id="batch" aria-labelledby="batch-heading">
+        <h2 id="batch-heading">Current batch</h2>
+        <p id="batch-summary"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Parcel</th><th>Recipient</th><th>Declaration</th><th>Weight</th><th>Status</th><th>Service</th><th>Reason</th><th></th></tr>
+            </thead>
+            <tbody id="parcel-rows"></tbody>
+          </table>
+        </div>
+        <form id="parcel-form" class="parcel-form">
+          <label for="parcel-recipient">Recipient</label>
+          <input id="parcel-recipient" name="recipient" type="text" maxlength="80" autocomplete="off" placeholder="Name on the parcel">
+          <label for="parcel-declared">Declaration</label>
+          <select id="parcel-declared" name="declared">
+            <option value="none">None on the label</option>
+            <option value="chill">Chill</option>
+            <option value="protect">Protect</option>
+            <option value="standard">Standard</option>
+          </select>
+          <label for="parcel-weight">Weight (kg)</label>
+          <input id="parcel-weight" name="weightKg" type="number" min="0.1" max="100" step="0.1" placeholder="e.g. 4.2">
+          <button id="add-parcel" type="submit">Add parcel</button>
+        </form>
+        <div class="batch-actions">
+          <button id="route-batch" type="button">Run guardrail</button>
+          <button id="commit-batch" type="button">Commit batch</button>
+          <button id="reset-batch" type="button">New batch</button>
+        </div>
+        <p id="commit-receipt" hidden></p>
+        <p id="status-message" role="status"></p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Dispatch Lab</h2>
+        <p>Check the batch, add parcels, run the guardrail and commit a batch. Anything the visitor cannot undo is confirmed first.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Dispatch Lab is a demo of an open agentic website. The agent network runs in your browser on your own model key. The published network is public by design.</p>
+    </footer>
+  </body>
+</html>
