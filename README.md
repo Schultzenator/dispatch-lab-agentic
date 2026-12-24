@@ -68,6 +68,18 @@ No write or commit is shared with other sites.
 - `script.js` — page logic and state (`App.page`)
 - `tests/` — Node tests using the real runtime and a scripted model
 
+## Demo materials
+
+- `assets/demo.mp4` — 26.5 s demo: title card, the page's own controls (add, guardrail,
+  commit), burned-in English captions and narration.
+- `assets/demo-raw.webm` — the raw Playwright capture of the published page (no title).
+- `assets/screenshot-initial.png`, `-added.png`, `-routed.png`, `-committed.png`,
+  `-assistant.png` — screenshots of the live page in each state.
+- `assets/title-card.png` — the opening card.
+
+All were captured with headless Chrome on a remote VPS; none used a local browser
+profile.
+
 ## Limits
 
 - Demo only: state is synthetic and lives in page memory; reload clears it.
