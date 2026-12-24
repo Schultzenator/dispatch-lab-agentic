@@ -1,0 +1,36 @@
+{
+  "sampleSize": 100,
+  "maxKg": 25,
+  "seed": {
+    "guardrail": {
+      "total": 6,
+      "routed": 4,
+      "held": 2,
+      "wrongService": 0,
+      "undeclaredRouted": 0
+    },
+    "naive": {
+      "total": 6,
+      "routed": 5,
+      "held": 1,
+      "wrongService": 1,
+      "undeclaredRouted": 1
+    }
+  },
+  "synthetic100": {
+    "guardrail": {
+      "total": 100,
+      "routed": 58,
+      "held": 42,
+      "wrongService": 0,
+      "undeclaredRouted": 0
+    },
+    "naive": {
+      "total": 100,
+      "routed": 77,
+      "held": 23,
+      "wrongService": 19,
+      "undeclaredRouted": 19
+    }
+  }
+}

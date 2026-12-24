@@ -68,11 +68,21 @@ No write or commit is shared with other sites.
 - `script.js` — page logic and state (`App.page`)
 - `tests/` — Node tests using the real runtime and a scripted model
 
+## WIN-FIRST gate
+
+`KROK0-WIN-FIRST.md` is the retrospective WIN-FIRST v2 gate for this challenge. Verdict:
+**HOLD** — the project was built before the gate was written (process violation), and
+the adversarial pre-submit gate fails. Two of three closing items are done
+(`BENCHMARK.json` with the guardrail-vs-naive numbers; the re-cut demo with HOLD visible
+within the first 10 seconds). Missing: a live cross-origin demo of the shared read.
+
 ## Demo materials
 
-- `assets/demo.mp4` — 26.5 s demo: title card, the page's own controls (add, guardrail,
-  commit), burned-in English captions and narration.
-- `assets/demo-raw.webm` — the raw Playwright capture of the published page (no title).
+- `assets/demo.mp4` — 21.8 s demo (v2, re-cut per the gate): guardrail with HOLD rows in
+  the first 10 s, then add/route/commit and the assistant panel; captions and narration.
+- `assets/demo-raw.webm` — the raw Playwright capture of the published page (v2).
+- `BENCHMARK.json` / `benchmark.mjs` — guardrail vs naive routing, 100 synthetic parcels:
+  0 vs 19 wrong services, 0 vs 19 undeclared parcels routed.
 - `assets/screenshot-initial.png`, `-added.png`, `-routed.png`, `-committed.png`,
   `-assistant.png` — screenshots of the live page in each state.
 - `assets/title-card.png` — the opening card.
